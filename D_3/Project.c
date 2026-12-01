@@ -389,7 +389,7 @@ int main() {
     int visited[MAX_V] = { 0 };
     char name_buf[32], name_buf2[32];
 
-    char prompt_n[96], prompt_m[96];
+    char prompt_n[128], prompt_m[128];
 
     sprintf_s(prompt_n, sizeof(prompt_n),
         "Введіть порядок графа |V| = n (від 1 до %d): ", MAX_V - 1);
@@ -400,7 +400,7 @@ int main() {
     n = getValidInt(prompt_n, 1, MAX_V - 1);
     m = getValidInt(prompt_m, 1, MAX_E - 1);
 
-    char prompt_u[64], prompt_v[64];
+    char prompt_u[128], prompt_v[128];
 
     sprintf_s(prompt_u, sizeof(prompt_u),
         "  Введіть початкову вершину (1..%d): ", n);
@@ -460,7 +460,7 @@ int main() {
             getVertexName(iso_v, name_buf, sizeof(name_buf));
             printf("\nНеобхідно підключити %s (v%d) до зв'язної частини мережі.\n", name_buf, iso_v);
 
-            char prompt_connect[96];
+            char prompt_connect[256];
             sprintf_s(prompt_connect, sizeof(prompt_connect),
                 "  Введіть номер вершини зі зв'язної мережі для з'єднання з v%d (1..%d): ", iso_v, n);
 
